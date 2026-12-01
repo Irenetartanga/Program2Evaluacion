@@ -10,6 +10,7 @@ public class Principal {
 		arrayDeTodo [0]= new Mago("Irene2", 100, 100000, 5, Ataque.Hielo);
 		arrayDeTodo [1]= new Soldado("Irene3", 100, 100000, "Espada Larga", 20);
 		arrayDeTodo[2] = new Campesino("Irene4", 100, 100000, 5, "Azada");
+		
 		System.out.println(arrayDeTodo [0] instanceof Mago); // es correcto
 		System.out.println(arrayDeTodo [1] instanceof Mago); // es incorrecto
 

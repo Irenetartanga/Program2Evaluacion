@@ -25,4 +25,8 @@ public class Soldado extends Personaje{
 	public void recibirDanio(int cantidad) {
 		cantidad=cantidad-armadura;
 	}
+
+	public void mejorarArmadura (int cantidad){
+		armadura+=cantidad;
+	}
 }

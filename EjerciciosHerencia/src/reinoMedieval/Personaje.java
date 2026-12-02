@@ -36,6 +36,12 @@ public class Personaje {
 	private static int numeroDePersonajes=0; // para incrementar el numero de personajes
 
 
+	public static int getNumeroDePersonajes() {
+		return numeroDePersonajes;
+	}
+	public static void setNumeroDePersonajes(int numeroDePersonajes) {
+		Personaje.numeroDePersonajes = numeroDePersonajes;
+	}
 	public void presentarse() {
 		System.out.println("Personaje [nombre=" + nombre + ", nivel=" + nivel + ", puntosVida=" + puntosVida + "]"); 
 	}
@@ -45,5 +51,9 @@ public class Personaje {
 
 	public void recibirDanio(int cantidad) {
 		setPuntosVida(puntosVida-cantidad);
+	}
+	
+	public void metodoSoloPersonaje() {
+		System.out.println("Metodo de solo personaje");
 	}
 }

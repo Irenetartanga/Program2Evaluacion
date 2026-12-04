@@ -9,6 +9,16 @@ public class Alumnos {
 	private LocalDate  fechaNacimiento;
 	private Ciclo ciclo;
 	private boolean repetidor;
+	
+	
+	public Alumnos(String nif, String nombre, LocalDate fechaNacimiento, Ciclo ciclo, boolean repetidor) {
+		super();
+		this.nif = nif;
+		this.nombre = nombre;
+		this.fechaNacimiento = fechaNacimiento;
+		this.ciclo = ciclo;
+		this.repetidor = repetidor;
+	}
 	public String getNif() {
 		return nif;
 	}

@@ -40,16 +40,21 @@ public class Principal {
 		System.out.println("Numero de personajes " + Personaje.getNumeroDePersonajes());
 
 		// array que no necesita tamaño y no tiene null
+		// ArrayList
 		ArrayList<Personaje> personajeArray = new ArrayList <Personaje> ();
 		for (int contador=0; contador<4;contador++) {
+			// add es para añadir un elemento al ArrayList
 			personajeArray.add(new Campesino("campesino" + contador, 5, 55, 20, "hoz"));
 		}
-
+		
 		// length es como size en este caso
+		// muestra el tamaño del array
 		for (int contador=0; contador<personajeArray.size();contador++) {
 			personajeArray.get(contador).presentarse();
+			System.out.println(personajeArray.size());
 		}
 
+		// para eliminar un elemento al ArrayList, no deja huecos
 		personajeArray.remove(1);
 		for (int contador=0; contador<personajeArray.size();contador++) {
 			if (personajeArray.get(contador)!=null) {

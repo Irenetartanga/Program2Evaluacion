@@ -18,7 +18,7 @@ public class Main {
 		int opcion;
 		int numeroAlumno=0;
 
-		//Alumnos [] alumno= new Alumnos [3];
+		//Alumnos [] alumno= new Alumnos;
 
 		do {
 			// las opciones del menu para elegir
@@ -43,10 +43,10 @@ public class Main {
 				Listado  (teclado, alumnos, numeroAlumno);
 				break;
 			case 3:
-				ListadoTodo (teclado, alumno, numeroAlumno);
+				ListadoTodo (teclado, alumnos, numeroAlumno);
 				break;
 			case 4:
-				ModificarDatos (teclado, alumno, numeroAlumno);
+				ModificarDatos (teclado, alumnos, numeroAlumno);
 				break;
 			case 5:
 				ModificarRepetidor (teclado, alumnos, numeroAlumno);
@@ -61,28 +61,28 @@ public class Main {
 		teclado.close();
 	}
 
-	public static void Matricular (Scanner teclado, Alumnos [] alumno, int numeroAlumno) {
+	public static void Matricular (Scanner teclado, ArrayList <Alumnos> alumnos, int numeroAlumno) {
 
 		System.out.println("Matricular alumno");
 		//Introducimos el nif
 		System.out.println("Introducir NIF del alumno");
-		int nif=teclado.nextInt();
+		String nif=teclado.nextLine();
 
 		//Introducimos el nombre
 		System.out.println("Introducir nombre del alumno");
-		int nombre=teclado.nextInt();
+		String nombre=teclado.nextLine();
 
 		//Introducimos la fecha nacimiento
 		System.out.println("Introducir fecha de nacimiento del alumno");
-		int fechaNacimiento=teclado.nextInt();
+		String fechaNacimiento=teclado.nextLine();
 
 		//Introducimos el ciclo (enum)
-		Ciclo cicloEnum;
+		Ciclo cicloEnum = null;
 		String ciclo;
 		System.out.println("Introducir ciclo del alumno");
 		ciclo=teclado.nextLine();
 
-		switch (ciclo.toLowerCase()) {
+		switch (ciclo.toUpperCase()) {
 		case "DAM":
 			cicloEnum = Ciclo.DAM;
 			break;
@@ -90,26 +90,26 @@ public class Main {
 			cicloEnum = Ciclo.DAW;
 			break;
 		}
-		teclado.nextLine();
-
+		
+		alumnos.add(new Alumnos(nif, nombre, null, cicloEnum, false));
 	}
 	// Mostrar: Listado de alumno/a/s introducidos hasta el momento
-	public static void Listado (Scanner teclado, Alumnos [] alumno, int numeroAlumno) {
-		for (int contador=0; contador<numeroAlumno; contador++) {
+	public static void Listado (Scanner teclado, ArrayList <Alumnos> alumnos, int numeroAlumno) {
+		for (int contador=0; contador<alumnos.size(); contador++) {
 			//me muestra la lista cuando sea distinta a null
-			if (alumno[contador]!=null) {
-				System.out.println(alumno[contador].toString());
+			if (alumnos.get(contador)!=null) {
+				System.out.println(alumnos.get(contador).toString());
 			}
 		}
 	}
 	// Mostrar: Listado de toda la información disponible de un alumno/a a partir de su nif.   Mensaje de error si no se encuentra.
-	public static void ListadoTodo (Scanner teclado, Alumnos [] alumno, int numeroAlumno) {
+	public static void ListadoTodo (Scanner teclado, ArrayList <Alumnos> alumnos, int numeroAlumno) {
 		System.out.print("Introduce el NIF del alumno: ");
-		String respuestanif = teclado.next();
+		String respuestanif = teclado.nextLine();
 		boolean encontrado = false;
-		for (int contador = 0; contador < numeroAlumno; contador++) {
-			if (alumno[contador] != null && alumno[contador].getNif().equalsIgnoreCase(respuestanif)) {
-				System.out.println(alumno[contador].toString());
+		for (int contador = 0; contador < alumnos.size(); contador++) {
+			if (alumnos.get(contador) != null && alumnos.get(contador).getNif().equalsIgnoreCase(respuestanif)) {
+				System.out.println(alumnos.get(contador).toString());
 				encontrado = true;
 				break;
 			}
@@ -120,16 +120,19 @@ public class Main {
 		}
 	}
 	// modificar datos
-	public static void ModificarDatos (Scanner teclado, Alumnos [] alumno, int numeroAlumno) {
+	public static void ModificarDatos (Scanner teclado, ArrayList <Alumnos> alumnos, int numeroAlumno) {
 		String nifModificar;
 
 		System.out.println("Introduce el NIF del alumno para modificar sus datos.");
-
+		nifModificar = teclado.nextLine();
 
 	}
 	// ni idea
 	public static void ModificarRepetidor (Scanner teclado, ArrayList <Alumnos> alumnos, int numeroAlumno) {
+	
+	
 	}
+	
 	// Es eliminar?
 	public static void DarBaja (Scanner teclado, ArrayList <Alumnos> alumnos) {
 		if (alumnos.isEmpty()) {

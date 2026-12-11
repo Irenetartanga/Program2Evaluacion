@@ -11,7 +11,7 @@ public class Main {
 		// TODO Auto-generated method stub
 		ArrayList <Alumnos> alumnos = new ArrayList <Alumnos>();
 
-		alumnos.add(new Alumnos("nif1","nombre1", null, Ciclo.DAM, false));
+		alumnos.add(new Alumnos("nif1","nombre1", LocalDate.of(2001, 04, 25), Ciclo.DAM, false));
 		alumnos.add(new Alumnos("nif2","nombre2", null, Ciclo.DAW, true));
 
 		Scanner teclado = new Scanner (System.in);
@@ -26,7 +26,8 @@ public class Main {
 			System.out.println("4. Opción: Modificar los datos de un alumno");
 			System.out.println("5. Opción: Modificar el  campo repetidor de los alumnos de DAW con una edad determinada");
 			System.out.println("6. Opción: Dar de baja a un alumno/a");
-			System.out.println("7. Opción: Salir del programa");
+			System.out.println("7. Opción: Ordenar");
+			System.out.println("8. Opción: Salir del programa");
 			System.out.println("Elige una opción: ");
 			opcion = teclado.nextInt();
 			teclado.nextLine();
@@ -34,31 +35,35 @@ public class Main {
 			// las diferentes opciones
 			switch (opcion) {
 			case 1:
-				Matricular (teclado, alumnos);
+				matricular (teclado, alumnos);
 				break;
 			case 2:
-				Listado  (teclado, alumnos);
+				listado  (teclado, alumnos);
 				break;
 			case 3:
-				ListadoTodo (teclado, alumnos);
+				listadoTodo (teclado, alumnos);
 				break;
 			case 4:
-				ModificarDatos (teclado, alumnos);
+				modificarDatos (teclado, alumnos);
 				break;
 			case 5:
-				ModificarRepetidor (teclado, alumnos);
+				modificarRepetidor (teclado, alumnos);
 				break;
 			case 6:
-				DarBaja (teclado, alumnos);
+				darBaja (teclado, alumnos);
+				break;
+			case 7:
+				ordenar (teclado, alumnos);
 				break;
 			}
+			
 		}
-		while (opcion != 7);
+		while (opcion != 8);
 		System.out.println("Programa cerrado");
 		teclado.close();
 	}
 
-	public static void Matricular (Scanner teclado, ArrayList <Alumnos> alumnos) {
+	public static void matricular (Scanner teclado, ArrayList <Alumnos> alumnos) {
 		String respuesta= "Si";
 		do {
 			System.out.println("Matricular alumno");
@@ -86,10 +91,10 @@ public class Main {
 						nuevo=Ciclo.DAM;
 					}
 				}
-				
+
 				// si no existe el nif le pregunto 
 				//Introducimos el ciclo (enum)
-				
+
 				String ciclo;
 				System.out.println("Introducir ciclo del alumno");
 				ciclo=teclado.nextLine();
@@ -109,22 +114,23 @@ public class Main {
 			String nombre=teclado.nextLine();
 
 			//Introducimos la fecha nacimiento
-			System.out.println("Introducir fecha de nacimiento del alumno");
+			// 
+			System.out.println("Introducir fecha de nacimiento del alumno (AAAA-MM-DD)");
 			LocalDate fechaNacimiento=LocalDate.parse(teclado.nextLine());
-			
+
 			System.out.println("Introducir si el alumno es repetidor (true o false)");
 			boolean repetidor=teclado.nextBoolean();
 			teclado.nextLine();
 
 			alumnos.add(new Alumnos(nif, nombre, fechaNacimiento, nuevo, repetidor));
-			
+
 			System.out.println("Quieres matricular a otro alumno");
 			respuesta=teclado.nextLine();
 		} while (respuesta.equalsIgnoreCase("Si"));
-		
+
 	}
 	// Mostrar: Listado de alumno/a/s introducidos hasta el momento
-	public static void Listado (Scanner teclado, ArrayList <Alumnos> alumnos) {
+	public static void listado (Scanner teclado, ArrayList <Alumnos> alumnos) {
 		if (alumnos.isEmpty()) {
 			System.out.println("AVISO: No hay alumnos introducidos");
 			return;
@@ -135,12 +141,12 @@ public class Main {
 		}
 	}
 	// Mostrar: Listado de toda la información disponible de un alumno/a a partir de su nif.   Mensaje de error si no se encuentra.
-	public static void ListadoTodo (Scanner teclado, ArrayList <Alumnos> alumnos) {
+	public static void listadoTodo (Scanner teclado, ArrayList <Alumnos> alumnos) {
 		if (alumnos.isEmpty()) {
 			System.out.println("AVISO: No hay alumnos introducidos");
 			return;
 		} else {
-			System.out.print("Introduce el NIF del alumno: ");
+			System.out.println("Introduce el NIF del alumno: ");
 			String nif = teclado.nextLine();
 			boolean encontrado = false;
 
@@ -152,12 +158,12 @@ public class Main {
 			}
 			// Mensaje de error si no se encuentra.
 			if (!encontrado) {
-				System.out.println("Error: No se ha encontrado ningún alumno con el NIF " + nif);
+				System.out.println("ERROR: No se ha encontrado ningún alumno con el NIF " + nif);
 			}
 		}
 	}
 	// modificar datos
-	public static void ModificarDatos (Scanner teclado, ArrayList <Alumnos> alumnos) {
+	public static void modificarDatos (Scanner teclado, ArrayList <Alumnos> alumnos) {
 		boolean encontrado = false;
 		if (alumnos.isEmpty()) {
 			System.out.println("AVISO: No hay alumnos introducidos");
@@ -168,24 +174,42 @@ public class Main {
 
 			System.out.println("Introduce el NIF del alumno para modificar sus datos.");
 			nif=teclado.nextLine();
+			// Busca el nif 
 			for (int contador = 0; contador < alumnos.size(); contador++) {
 				if (alumnos.get(contador).getNif().equalsIgnoreCase(nif)) {
 					System.out.println("Introduce el nuevo nif");
 					nifNuevo=teclado.nextLine();
-					
 					encontrado= true;
 				}
-				
 			}
 		}
 	}
-	// ni idea
-	public static void ModificarRepetidor (Scanner teclado, ArrayList <Alumnos> alumnos) {
+	public static void modificarRepetidor (Scanner teclado, ArrayList <Alumnos> alumnos) {
+		boolean encontrado = false;
+		int anio=0;
+		if (alumnos.isEmpty()) {
+			System.out.println("AVISO: No hay alumnos introducidos");
+			return;
+		} else {
+			System.out.println("Introduce la fecha de nacimiento del alumno para modificar.");
+			int fechaNacimiento = teclado.nextInt();
 
+			for (int contador = 0; contador < alumnos.size(); contador++) {
+				if (LocalDate.now().getYear()-alumnos.get(contador).getFechaNacimiento().getYear()==anio) {					
+					encontrado = true;
+				}
+				if (anio>=2001) {
+					alumnos.get(contador).setRepetidor(!alumnos.get(contador).isRepetidor());	
+				}
+				if (encontrado=false) {
+					return;
+				}
+			}
+		}
 	}
 
-	// Es eliminar?
-	public static void DarBaja (Scanner teclado, ArrayList <Alumnos> alumnos) {
+	// Es eliminar
+	public static void darBaja (Scanner teclado, ArrayList <Alumnos> alumnos) {
 		if (alumnos.isEmpty()) {
 			System.out.println("AVISO: No hay alumnos introducidos");
 			return;
@@ -194,6 +218,7 @@ public class Main {
 		String nif=teclado.nextLine();
 		boolean encontrado=false;
 
+		// crea una copia exacta y al borrar algo en ella se borra en la original
 		ListIterator<Alumnos> itAlumnos=alumnos.listIterator();
 		while (itAlumnos.hasNext()){
 			Alumnos alumno=itAlumnos.next();
@@ -211,4 +236,10 @@ public class Main {
 			System.out.println("Lista tras borrado" + alumno.toString());
 		}
 	}
+	public static void ordenar (Scanner teclado, ArrayList <Alumnos> alumnos) {
+		//por ciclo
+				// se queda el orden que le pongamos en el enumerado, no tiene que meter el orden 
+				// return this.getCiclo().compareTo(otroObjeto.getCiclo());
+	}
+
 }

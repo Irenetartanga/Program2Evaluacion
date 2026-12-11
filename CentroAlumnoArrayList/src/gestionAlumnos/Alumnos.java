@@ -2,7 +2,7 @@ package gestionAlumnos;
 
 import java.time.LocalDate;
 
-public class Alumnos {
+public class Alumnos implements Comparable<Alumnos>{
 
 	private String nif;
 	private String nombre;
@@ -53,6 +53,36 @@ public class Alumnos {
 	public String toString() {
 		return "Alumnos [nif=" + nif + ", nombre=" + nombre + ", fechaNacimiento=" + fechaNacimiento + ", ciclo="
 				+ ciclo + ", repetidor=" + repetidor + "]";
+	}
+	@Override
+	// Para comparar dos objetos
+	public int compareTo(Alumnos otroObjeto) {
+		// TODO Auto-generated method stub
+		
+		// negativo si es orden alfabetico
+		// positivo orden alfabetico al inverso
+		// 0 son iguales los elementos
+		
+		//orden alfabetico 
+		//this.nombre.compareToIgnoreCase(otroObjeto.getNombre());
+		
+		//orden inverso alfabeticamente
+		//return otroObjeto.getNombre().compareToIgnoreCase(this.nombre);
+
+		//por años 
+		//return otroObjeto.getFechaNacimiento().getYear()-this.getFechaNacimiento().getYear();
+		
+		//por ciclo
+		// se queda el orden que le pongamos en el enumerado, no tiene que meter el orden 
+		// return this.getCiclo().compareTo(otroObjeto.getCiclo());
+		
+		//por boolean
+		// ordenar el true o false
+		//return Boolean.compare(otroObjeto.repetidor,this.repetidor);
+		
+		//FALTA ORDENAR POPR CICLO Y LOS QUE SON DEL MISMO CICLO POR NOMBRE
+		
+		return 0;
 	}
 	
 }

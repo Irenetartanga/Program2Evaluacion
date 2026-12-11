@@ -2,5 +2,6 @@ package gestionAlumnos;
 
 public enum Ciclo {
 	DAM,
-	DAW
+	DAW,
+	ASIR
 }
